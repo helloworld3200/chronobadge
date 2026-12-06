@@ -8,7 +8,7 @@
 `/dev/*`: all dev routes that should only be accessible on development mode, e.g. comparator testing, fresh regen of badge from static values, get full KV store, etc
 
 #### Main prod routes:
-`/badge/user/:username/:precision?/:color?/:icon?/:message?`
+`/badge/user/:username?precision&message&icon&color`
 
 
 (in prod) we need to satisfy producing an svg badge from the following params:
@@ -18,14 +18,4 @@
 4. icon (lucide) default "clock", 
 5. color (css hex) default "#927B8E"
 
-we want to fill in any defaults not included after username
-but whats the order in which the url should be
-user first (obviously and then:)
-
-username-
-precision-color-icon-message
-
-idea:
-use the "DEFAULT" token wherever to specify a default val when you dont want to use it
-e.g.
-days/DEFAULT/clock avoids you having to specify the actual default colour again
+everything except for username should be in a query string so that defaults are easy

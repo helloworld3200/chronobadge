@@ -2,7 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "chronobadge",
   "main": "src/index.ts",
-  "compatibility_date": "2026-11-22"
+  "compatibility_date": "2026-11-22",
+  "upload_source_maps": true,
   // "compatibility_flags": [
   //   "nodejs_compat"
   // ],
