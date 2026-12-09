@@ -12,5 +12,11 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "wrangler": "^4.171.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "onFail": "warn"
+    }
   }
 }
