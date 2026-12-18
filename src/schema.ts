@@ -2,14 +2,13 @@
 
 import * as z from 'zod'
 
-export const BADGE_DEFAULTS = {
+export const BADGE_OPTS_DEFAULTS = {
     precision: "days" as const,
     color: "#927B8E",
     icon: "clock",
     message: "I've been on GitHub for",
 }
 
-// NOT FINISHED YET! this is obviously wrong, will update soon
 export const BADGE_ARGS_SCHEMA = {
     // For param directly in URL path
     username: 
@@ -25,7 +24,7 @@ export const BADGE_ARGS_SCHEMA = {
         // can be "days", "months", or "years"
         precision: 
             z.enum(["days", "months", "years"])
-            .default(BADGE_DEFAULTS.precision),
+            .default(BADGE_OPTS_DEFAULTS.precision),
         // CSS hex color code, e.g. #927B8E
         color: 
             z.string()
@@ -33,7 +32,7 @@ export const BADGE_ARGS_SCHEMA = {
                 /^#[0-9a-f]{6}$/i,
                 "Expected a hex colour in #RRGGBB format"
             )
-            .default(BADGE_DEFAULTS.color)
+            .default(BADGE_OPTS_DEFAULTS.color)
             .transform((val) => val.toUpperCase()),
         
         // TODO: validate that this is a valid icon ID
@@ -42,12 +41,12 @@ export const BADGE_ARGS_SCHEMA = {
             z.string()
             .min(1, "Icon ID must be at least 1 character long")
             .max(50, "Icon ID must be at most 50 characters long")
-            .default(BADGE_DEFAULTS.icon),
+            .default(BADGE_OPTS_DEFAULTS.icon),
         // 50 is dubious - maybe change later if it seems too long
         message: 
             z.string()
             .min(1, "Message must be at least 1 character long")
             .max(50, "Message must be at most 50 characters long")
-            .default(BADGE_DEFAULTS.message)
+            .default(BADGE_OPTS_DEFAULTS.message)
     })
 }
