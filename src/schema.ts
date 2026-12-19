@@ -41,7 +41,8 @@ export const BADGE_ARGS_SCHEMA = {
             z.string()
             .min(1, "Icon ID must be at least 1 character long")
             .max(50, "Icon ID must be at most 50 characters long")
-            .default(BADGE_OPTS_DEFAULTS.icon),
+            .default(BADGE_OPTS_DEFAULTS.icon)
+            .transform((val) => val.toLowerCase()),
         // 50 is dubious - maybe change later if it seems too long
         message: 
             z.string()
