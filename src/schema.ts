@@ -9,6 +9,9 @@ export const BADGE_OPTS_DEFAULTS = {
     message: "I've been on GitHub for",
 }
 
+const USERNAME_SHAPE_REGEX = /^[a-zA-Z0-9-]+$/;
+const COLOR_SHAPE_REGEX = /^#[0-9a-f]{6}$/i;
+
 export const BADGE_ARGS_SCHEMA = {
     // For param directly in URL path
     username: 
@@ -16,7 +19,7 @@ export const BADGE_ARGS_SCHEMA = {
         .min(1, "Username must be at least 1 character long")
         .max(39, "Username must be at most 39 characters long")
         .regex(
-            /^[a-zA-Z0-9-]+$/,
+            USERNAME_SHAPE_REGEX,
             "Only alphanumeric characters and hyphens are allowed"
         ),
     // For the querystring
@@ -29,7 +32,7 @@ export const BADGE_ARGS_SCHEMA = {
         color: 
             z.string()
             .regex(
-                /^#[0-9a-f]{6}$/i,
+                COLOR_SHAPE_REGEX,
                 "Expected a hex colour in #RRGGBB format"
             )
             .default(BADGE_OPTS_DEFAULTS.color)
@@ -51,3 +54,7 @@ export const BADGE_ARGS_SCHEMA = {
             .default(BADGE_OPTS_DEFAULTS.message)
     })
 }
+
+export type BadgeArgs = {
+    username: z.infer<typeof BADGE_ARGS_SCHEMA.username>
+} & z.infer<typeof BADGE_ARGS_SCHEMA.opts>
